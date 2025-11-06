@@ -1,15 +1,20 @@
-public class Usuario {
-    public int idUsuario;
-    public int carnet;
-    public String nombre;
-    public String correo;
-    public String rol;
-
-    public Usuario(int idUsuario, int carnet, String nombre, String correo, String rol) {
-        this.idUsuario = idUsuario;
-        this.carnet = carnet;
+public abstract class Usuario {
+    protected String nombre;
+    protected String id;
+    
+    public Usuario(String nombre, String id) {
         this.nombre = nombre;
-        this.correo = correo;
-        this.rol = rol;
+        this.id = id;
+    }
+    
+    public abstract boolean puedeCrearProyecto();
+    public abstract boolean puedeEditarEtiquetas();
+    
+    public String getNombre() {
+        return nombre;
+    }
+    
+    public String getId() {
+        return id;
     }
 }

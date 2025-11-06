@@ -2,27 +2,35 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Etiqueta {
-    public List<String> fragmentos;
+    public int idEtiqueta;
     public String nombre;
     public String descripcion;
-    public int idEtiqueta;
+    protected List<TextoEtiquetado> fragmentos;
 
     public Etiqueta() {
-        fragmentos = new ArrayList<>();
+        this.fragmentos = new ArrayList<>();
     }
 
     public void agregarFragmento(String texto) {
-        fragmentos.add(texto);
+        if (fragmentos == null) {
+            fragmentos = new ArrayList<>();
+        }
+        fragmentos.add(new TextoEtiquetado(texto));
+    }
+
+    public List<TextoEtiquetado> getFragmentos() {
+        return fragmentos;
     }
 
     public int contarFragmentos() {
-        return fragmentos.size();
+        return fragmentos != null ? fragmentos.size() : 0;
     }
 
-    public void mostrarEtiqueta() {
-        System.out.println("Etiqueta: " + nombre);
-        for (String f : fragmentos) {
-            System.out.println("- " + f);
-        }
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
     }
 }

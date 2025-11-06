@@ -2,23 +2,27 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Proyecto {
-    public List<Datos> listaDatos;
+    public String nombre;
+    public String descripcion;
+    public List<DatoBase> listaDatos;
     public List<Etiqueta> listaEtiquetas;
 
     public Proyecto() {
-        listaDatos = new ArrayList<>();
-        listaEtiquetas = new ArrayList<>();
+        this.nombre = "";
+        this.descripcion = "";
+        this.listaDatos = new ArrayList<>();
+        this.listaEtiquetas = new ArrayList<>();
     }
 
-    public void agregarDato(Datos d) {
-        listaDatos.add(d);
+    public void agregarDato(DatoBase dato) {
+        listaDatos.add(dato);
     }
 
-    public void agregarEtiqueta(Etiqueta e) {
-        listaEtiquetas.add(e);
+    public void agregarEtiqueta(Etiqueta etiqueta) {
+        listaEtiquetas.add(etiqueta);
     }
 
-    public List<Datos> getDatos() {
+    public List<DatoBase> getDatos() {
         return listaDatos;
     }
 
