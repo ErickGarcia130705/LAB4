@@ -8,8 +8,8 @@ public class Controlador {
 
     public Controlador() {
         proyectoActual = new Proyecto();
-        proyectoActual.listaDatos = new ArrayList<>();
-        proyectoActual.listaEtiquetas = new ArrayList<>();
+        proyectoActual.listaDatos = new ArrayList<DatoBase>();
+        proyectoActual.listaEtiquetas = new ArrayList<Etiqueta>();
     }
 
     public boolean crearProyecto(String nombre, String desc, Usuario u) {

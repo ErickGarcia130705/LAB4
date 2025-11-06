@@ -10,8 +10,8 @@ public class Proyecto {
     public Proyecto() {
         this.nombre = "";
         this.descripcion = "";
-        this.listaDatos = new ArrayList<>();
-        this.listaEtiquetas = new ArrayList<>();
+        this.listaDatos = new ArrayList<DatoBase>();
+        this.listaEtiquetas = new ArrayList<Etiqueta>();
     }
 
     public void agregarDato(DatoBase dato) {
